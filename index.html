@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .container {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            max-width: 800px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            border: 5px solid #ff4d6d;
+            animation: pulse 2s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 15px 35px rgba(255, 77, 109, 0.3); }
+            100% { box-shadow: 0 15px 35px rgba(255, 77, 109, 0.7); }
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #ff4d6d;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 0px rgba(255, 182, 193, 0.5);
+        }
+        
+        .message {
+            font-size: 1.5rem;
+            color: #555;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 18px 40px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-yes {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .btn-yes:hover {
+            background-color: #45a049;
+            transform: scale(1.1);
+            box-shadow: 0 12px 25px rgba(76, 175, 80, 0.4);
+        }
+        
+        .btn-no {
+            background-color: #ff4d6d;
+            color: white;
+            position: relative;
+            transition: none;
+        }
+        
+        /* Moving effect for the No button */
+        .btn-no.moving {
+            transition: all 0.5s ease;
+        }
+        
+        .heart-decoration {
+            position: absolute;
+            font-size: 2rem;
+            color: #ff4d6d;
+            opacity: 0.8;
+            z-index: 1;
+            animation: float 6s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(20deg); }
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .message { font-size: 1.2rem; }
+            .btn { padding: 15px 30px; font-size: 1.5rem; }
+            .buttons-container { gap: 20px; }
+        }
+        
+        @media (max-width: 480px) {
+            h1 { font-size: 2.5rem; }
+            .container { padding: 30px 20px; }
+            .btn { padding: 12px 25px; font-size: 1.3rem; }
+        }
+        
+        /* Celebration styles */
+        .celebration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ff4d6d;
+            top: 0;
+            opacity: 0;
+        }
+        
+        .message-container {
+            margin-bottom: 30px;
+            min-height: 120px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .response-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ff4d6d;
+            animation: heartBeat 1.5s infinite;
+        }
+        
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Additional decorations */
+        .decoration {
+            position: absolute;
+            z-index: 1;
+        }
+        
+        .roses {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 3rem;
+            color: #ff4d6d;
+            opacity: 0.7;
+            animation: sway 8s infinite ease-in-out;
+        }
+        
+        @keyframes sway {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+        
+        .candle {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 2.5rem;
+            color: #ffaa00;
+            opacity: 0.8;
+            animation: flicker 2s infinite alternate;
+        }
+        
+        @keyframes flicker {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        
+        /* Love quote */
+        .love-quote {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #ff4d6d;
+            opacity: 0.9;
+            text-align: center;
+            width: 80%;
+            z-index: 5;
+        }
+        
+        /* Instructions */
+        .instructions {
+            font-size: 1rem;
+            color: #888;
+            margin-top: 20px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background decorations -->
+    <div class="love-quote">"Love is not just something you feel, it's something you do." - David Wilkerson</div>
+    
+    <!-- Floating hearts -->
+    <div id="hearts-container"></div>
+    
+    <!-- Roses decoration -->
+    <div class="roses">
+        <i class="fas fa-spa"></i>
+    </div>
+    
+    <!-- Candle decoration -->
+    <div class="candle">
+        <i class="fas fa-fire"></i>
+    </div>
+    
+    <!-- Main container -->
+    <div class="container">
+        <div class="message-container">
+            <h1 id="main-message">Will You Be My Valentine?</h1>
+            <div id="response-message" class="response-message hidden"></div>
+        </div>
+        
+        <p class="message">My heart beats for you every single day. I can't imagine my life without you in it. Will you make me the happiest person alive by being my Valentine?</p>
+        
+        <div class="buttons-container">
+            <button class="btn btn-yes" id="yes-btn">YES! <i class="fas fa-heart"></i></button>
+            <button class="btn btn-no" id="no-btn">No <i class="fas fa-times"></i></button>
+        </div>
+        
+        <p class="instructions">Try clicking the "No" button if you dare... it's a bit shy!</p>
+    </div>
+    
+    <!-- Celebration container -->
+    <div class="celebration" id="celebration"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const yesBtn = document.getElementById('yes-btn');
+            const noBtn = document.getElementById('no-btn');
+            const mainMessage = document.getElementById('main-message');
+            const responseMessage = document.getElementById('response-message');
+            const celebration = document.getElementById('celebration');
+            const heartsContainer = document.getElementById('hearts-container');
+            
+            // Create floating hearts for background
+            function createHearts() {
+                const colors = ['#ff4d6d', '#ff8fab', '#ffb3c6', '#ffccd5', '#fff0f3'];
+                
+                for (let i = 0; i < 25; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart-decoration');
+                    heart.innerHTML = '<i class="fas fa-heart"></i>';
+                    
+                    // Random properties
+                    const size = Math.random() * 30 + 20;
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    const left = Math.random() * 100;
+                    const delay = Math.random() * 5;
+                    const duration = Math.random() * 10 + 10;
+                    
+                    heart.style.left = `${left}%`;
+                    heart.style.top = `${Math.random() * 100}%`;
+                    heart.style.fontSize = `${size}px`;
+                    heart.style.color = color;
+                    heart.style.animationDelay = `${delay}s`;
+                    heart.style.animationDuration = `${duration}s`;
+                    
+                    heartsContainer.appendChild(heart);
+                }
+            }
+            
+            // Make the "No" button move when hovered or clicked
+            function moveButton() {
+                // Calculate viewport size minus button size
+                const container = document.querySelector('.container');
+                const containerRect = container.getBoundingClientRect();
+                
+                // Get button dimensions
+                const buttonWidth = noBtn.offsetWidth;
+                const buttonHeight = noBtn.offsetHeight;
+                
+                // Calculate maximum positions within the container
+                const maxX = containerRect.width - buttonWidth - 20;
+                const maxY = containerRect.height - buttonHeight - 20;
+                
+                // Generate random position within container
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY);
+                
+                // Apply new position
+                noBtn.style.position = 'absolute';
+                noBtn.style.left = `${randomX}px`;
+                noBtn.style.top = `${randomY}px`;
+                
+                // Add moving class for transition effect
+                noBtn.classList.add('moving');
+                
+                // Remove moving class after transition ends to reset
+                setTimeout(() => {
+                    noBtn.classList.remove('moving');
+                }, 500);
+            }
+            
+            // Create confetti celebration
+            function createConfetti() {
+                celebration.style.display = 'block';
+                
+                // Clear any existing confetti
+                celebration.innerHTML = '';
+                
+                const colors = ['#ff4d6d', '#4CAF50', '#2196F3', '#FF9800', '#9C27B0'];
+                
+                for (let i = 0; i < 150; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    
+                    // Random properties
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    const size = Math.random() * 10 + 5;
+                    const left = Math.random() * 100;
+                    const animationDelay = Math.random() * 5;
+                    const animationDuration = Math.random() * 3 + 2;
+                    
+                    confetti.style.backgroundColor = color;
+                    confetti.style.width = `${size}px`;
+                    confetti.style.height = `${size}px`;
+                    confetti.style.left = `${left}%`;
+                    confetti.style.animationDelay = `${animationDelay}s`;
+                    confetti.style.animationDuration = `${animationDuration}s`;
+                    
+                    // Random shape
+                    if (Math.random() > 0.5) {
+                        confetti.style.borderRadius = '50%';
+                    }
+                    
+                    // Add animation
+                    confetti.style.animation = `fall ${animationDuration}s linear ${animationDelay}s forwards`;
+                    
+                    // Add keyframes for falling animation
+                    const style = document.createElement('style');
+                    style.innerHTML = `
+                        @keyframes fall {
+                            0% {
+                                top: -20px;
+                                opacity: 1;
+                                transform: rotate(0deg);
+                            }
+                            100% {
+                                top: 100vh;
+                                opacity: 0;
+                                transform: rotate(${Math.random() * 360}deg);
+                            }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                    
+                    celebration.appendChild(confetti);
+                }
+                
+                // Play celebration sound
+                playCelebrationSound();
+            }
+            
+            // Play celebration sound
+            function playCelebrationSound() {
+                try {
+                    // Create audio context for sound
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    // Set up a simple melody
+                    oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+                    oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1); // E5
+                    oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2); // G5
+                    oscillator.frequency.setValueAtTime(1046.50, audioContext.currentTime + 0.3); // C6
+                    
+                    oscillator.start();
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+                    
+                    oscillator.stop(audioContext.currentTime + 1);
+                } catch (e) {
+                    console.log("Audio could not be played:", e);
+                }
+            }
+            
+            // Handle YES button click
+            yesBtn.addEventListener('click', function() {
+                // Hide main message and show response
+                mainMessage.classList.add('hidden');
+                responseMessage.classList.remove('hidden');
+                responseMessage.textContent = "You've made me the happiest person in the world! 💖";
+                
+                // Hide buttons
+                yesBtn.style.display = 'none';
+                noBtn.style.display = 'none';
+                
+                // Create celebration
+                createConfetti();
+                
+                // Change background to more festive colors
+                document.body.style.background = 'linear-gradient(135deg, #ff4d6d, #ffccd5)';
+                
+                // Add more hearts
+                createHearts();
+            });
+            
+            // Handle NO button interactions
+            noBtn.addEventListener('mouseover', moveButton);
+            noBtn.addEventListener('click', moveButton);
+            noBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                moveButton();
+            });
+            
+            // Initialize the page with hearts
+            createHearts();
+            
+            // Add click sound for buttons
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Create a short click sound
+                    try {
+                        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                        const oscillator = audioContext.createOscillator();
+                        const gainNode = audioContext.createGain();
+                        
+                        oscillator.connect(gainNode);
+                        gainNode.connect(audioContext.destination);
+                        
+                        oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                        oscillator.start();
+                        gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+                        oscillator.stop(audioContext.currentTime + 0.1);
+                    } catch (e) {
+                        console.log("Audio could not be played:", e);
+                    }
+                });
+            });
+            
+            // Add a romantic message that changes every 10 seconds
+            const romanticMessages = [
+                "Every love story is beautiful, but ours is my favorite.",
+                "I saw that you were perfect, and so I loved you. Then I saw that you were not perfect and I loved you even more.",
+                "If I had a flower for every time I thought of you, I could walk in my garden forever.",
+                "You are the last thought in my mind before I drift off to sleep and the first thought when I wake up each morning.",
+                "I love you not only for what you are, but for what I am when I am with you."
+            ];
+            
+            let messageIndex = 0;
+            const loveQuote = document.querySelector('.love-quote');
+            
+            setInterval(() => {
+                messageIndex = (messageIndex + 1) % romanticMessages.length;
+                loveQuote.textContent = `"${romanticMessages[messageIndex]}"`;
+            }, 10000);
+        });
+    </script>
+</body>
+</html>
